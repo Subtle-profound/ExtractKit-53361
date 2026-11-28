@@ -62,7 +62,7 @@ target_link      = kallsyms[core_pattern]          + 0xf4
 4. 打开右下角圆钮看运行日志；日志落 `/data/local/tmp/ek53361/logs/`。
 5. 成功判据：日志出现 `RESULT=OK`，且管理器界面进入「工作中」（模块 live）。
 
-设备侧落地物（去特征命名）：
+设备侧落地物：
 ```
 /data/local/tmp/ek53361/EK-53361        # 引擎
 /data/local/tmp/ek53361/ek53361_chain.sh
