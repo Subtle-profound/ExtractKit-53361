@@ -113,7 +113,7 @@ cc -Dmain=ko_patch_cli ko_patch.c -o ko_patch
 
 ## 八、许可与致谢
 
-- 本仓库以 **Mozilla Public License 2.0** 分发（见 [LICENSE](LICENSE)）。链路引擎派生自 [woshigenm/CVE-2026-53361](https://github.com/woshigenm/CVE-2026-53361)（同为 MPL-2.0），修改范围与第三方清单见 [NOTICE](NOTICE) 与 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)。
+- 本仓库以 **Mozilla Public License 2.0** 分发（见 [LICENSE](LICENSE)）。链路引擎派生自 [Aoki-Shinshi/CVE-2026-53361](https://github.com/Aoki-Shinshi/CVE-2026-53361)（MPL-2.0，Copyright (c) 2026 Aoki-Shinshi），修改范围、Apache-2.0 部分与第三方清单见 [NOTICE](NOTICE) 与 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)。
 - 本仓库分发的是**引擎源码**（MPL-2.0 §3.2 要求的对应源码即 `engine/`）与**设备侧脚本**；APK 作为 Release 资产单独提供。
 - 不捆绑 KernelSU / SukiSU / Shizuku 的任何代码或二进制：运行时由用户自己安装的管理器提供 `ksud` 与 `kernelsu.ko`。
 

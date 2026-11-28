@@ -6,9 +6,10 @@
 
 `engine/` 目录（链路引擎源码）派生自：
 
-- 上游：https://github.com/woshigenm/CVE-2026-53361
-- 上游许可：Mozilla Public License 2.0
-- 上游版本：仓库快照（2026-11 拉取），本地镜像与逐文件差异可复现
+- 上游：https://github.com/Aoki-Shinshi/CVE-2026-53361
+- 上游版权：Copyright (c) 2026 Aoki-Shinshi
+- 上游许可：Mozilla Public License 2.0（原文随 `engine/LICENSES/MPL-2.0.txt` 一并保留）
+- 上游版本：仓库快照（2026-11 拉取，annotated tag v0.1.0），本地镜像与逐文件差异可复现
 
 按 MPL-2.0 §3.2，本仓库以**源码形式**分发该派生作品：`engine/` 即对应的完整源码，构建方法见 README 第六节。
 
@@ -36,16 +37,23 @@
 
 `payload/` 与 `docs/` 下的文件为本项目原创。
 
-## 3. 不随本仓库分发的第三方
+## 3. 上游内含的第三方材料（随本仓库一并分发）
 
+- **Google kernelCTF 提交 `CVE-2026-53361_lts`**（**Apache-2.0**，全文见 `engine/LICENSES/Apache-2.0.txt`）：`engine/src/official.rs`、`engine/src/faultmap.rs` 沿用上游做法——研究该提交的竞争结构与 `lib_fault` 机制，用独立 Rust 实现重写，未复制其 C/C++ 源码；对应声明保留在上游 `THIRD-PARTY-NOTICES.md` 与本目录。
+- **文档中的 Linux 内核代码片段**：GPL-2.0-only（`engine/LICENSES/GPL-2.0-only.txt`）；`engine/` 下的 Rust 代码本身不是内核代码。
+
+## 4. 不随本仓库分发的第三方
+
+- **`ko_patch` 工具**（MIT，Copyright (c) 2026 woshigenm，源自 `woshigenm/CVE-2026-98260` 的 `app/native/ko_patch.c`；Aoki-Shinshi 的 flavor-aware 移植在 `Aoki-Shinshi/CVE-2026-99491` 以 GPL-2.0 分发）：本仓库不分发该 C 工具；引擎内的 `kopatch`（改 `getenforce` 判别位）与 `bindko`（UND → `SHN_ABS` 绝对地址）是 Rust 侧重写。
 - **KernelSU**（tiann/KernelSU，GPL-3.0）、**SukiSU / SukiSU Nova**（GPL-3.0）、以及其它管理器分支：只作为运行环境被调用。运行期由用户自己安装的管理器提供 `ksud` 与 `kernelsu.ko`；本仓库既不分发其源码，也不分发其二进制。
 - **Shizuku**（RikkaApps/Shizuku，Apache-2.0）：仅作为 ADB 权限通道被调用。
 
-## 4. 其它上游
+## 5. 其它上游
 
-- **CVE-2026-98260**（https://github.com/woshigenm/CVE-2026-98260 ，MIT）：本仓库不含其源码或二进制，仅在文档与同系列 App 里作为并行链路被提及。
-- **CVE-2026-99491**（https://github.com/woshigenm/CVE-2026-99491-FANXIAOCHAO ，GPL-2.0）：同上，仅文档提及。
+- **CVE-2026-98260**（https://github.com/woshigenm/CVE-2026-98260 ，MIT）：本仓库不含其源码或二进制，仅在文档与同系列 App 里作为并行链路被提及；本仓库使用的 `ko_patch` 系谱见第 4 节。
+- **CVE-2026-99491-FANXIAOCHAO**（https://github.com/woshigenm/CVE-2026-99491-FANXIAOCHAO ，GPL-2.0）：同上，仅文档提及。
+- **Aoki-Shinshi/CVE-2026-99491**（https://github.com/Aoki-Shinshi/CVE-2026-99491 ，GPL-2.0）：上游作者本人的同系列仓库，`ko_patch` 的 flavor-aware 移植在此以 GPL-2.0 分发；本仓库不分发其代码。
 
-## 5. 商标与归属
+## 6. 商标与归属
 
 CVE 编号、内核版本串、设备型号等均为其各自权利人的标识，仅用于兼容性说明。
