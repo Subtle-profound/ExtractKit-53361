@@ -1,0 +1,51 @@
+# ExtractKit · CVE-2026-53361 许可与出处说明（NOTICE）
+
+本仓库整体以 **Mozilla Public License 2.0**（下称 MPL-2.0）分发，全文见 [LICENSE](LICENSE)。
+
+## 1. 派生关系
+
+`engine/` 目录（链路引擎源码）派生自：
+
+- 上游：https://github.com/woshigenm/CVE-2026-53361
+- 上游许可：Mozilla Public License 2.0
+- 上游版本：仓库快照（2026-11 拉取），本地镜像与逐文件差异可复现
+
+按 MPL-2.0 §3.2，本仓库以**源码形式**分发该派生作品：`engine/` 即对应的完整源码，构建方法见 README 第六节。
+
+## 2. 相对上游的修改（MPL-2.0 §3.1 要求的「修改过的文件」清单）
+
+新增文件：
+
+- `engine/src/bindko.rs` —— 把 `kernelsu.ko` 里每一个 `SHN_UNDEF` 符号改成 `SHN_ABS` 并写入本机 `kallsyms` 的绝对地址（含 slide），语义等价于上游 `mod/patch_ko.py`，但放在引擎内、按符号表批量做。
+- `engine/src/mgrreg.rs` —— 解析管理器 APK 的 v2 签名，算 `cert_size + sha256(cert)`，写 `/data/adb/ksu/.dynamic_managers`（magic `0x4d534b44`、version 1、3280 B 记录）。
+
+修改文件：
+
+- `engine/src/chain.rs`、`engine/src/stage2.rs`、`engine/src/ring.rs` —— slide 求解与写原语的调用顺序调整（候选仍为 `[base, alt, base ± 0xb30]`，要求 `slide & 0x1fffff == 0`）。
+- `engine/src/traceleak.rs`、`engine/src/race1.rs` —— 清理与释放顺序、日志口径。
+- `engine/src/extractko.rs` —— 支持三种容器：裸 ELF（`K_PLAIN`）、ZIP 成员（`K_ZIP`，含 bit3 data descriptor 的 `csize=0`）、raw deflate 串（RustEmbed `compression` 产物）；名字判据放宽到 `kernelsu|ksunext|kowsu`。
+- `engine/src/kopatch.rs` —— 仅把模块 `getenforce` 之后的 `tbnz w0,#0` 翻成 `tbz`（`word & !0x0100_0000`）。
+- `engine/src/official.rs`、`engine/src/main.rs` —— 子命令分发（含 `bindko` / `extractko` / `mgrreg`）与 precheck（`modules_disabled`、lockdown 直接拒跑）。
+- `engine/Cargo.toml`、`engine/Cargo.lock` —— 增加解压/哈希相关依赖。
+- `engine/harness/{allinone22.sh,cve53361-post.sh,ksu_chain.sh,run_safegate.sh,stage_and_run.sh}` —— 与设备侧脚本对齐（路径、日志标签）。
+- `engine/{README.md,REPORT.md,RELEASE.md,PORT.md,KSU-CHAIN.md,CHAIN-PRINCIPLES.md,CRED-PAIRING-20261126.md,cve_reachability_report.md,SECURITY.md,THIRD-PARTY-NOTICES.md}` —— 文档增补本项目的实测结论。
+
+删除文件：
+
+- `engine/stubs/sysvmsg_stub.o`（构建产物，不入库）。
+
+`payload/` 与 `docs/` 下的文件为本项目原创。
+
+## 3. 不随本仓库分发的第三方
+
+- **KernelSU**（tiann/KernelSU，GPL-3.0）、**SukiSU / SukiSU Nova**（GPL-3.0）、以及其它管理器分支：只作为运行环境被调用。运行期由用户自己安装的管理器提供 `ksud` 与 `kernelsu.ko`；本仓库既不分发其源码，也不分发其二进制。
+- **Shizuku**（RikkaApps/Shizuku，Apache-2.0）：仅作为 ADB 权限通道被调用。
+
+## 4. 其它上游
+
+- **CVE-2026-98260**（https://github.com/woshigenm/CVE-2026-98260 ，MIT）：本仓库不含其源码或二进制，仅在文档与同系列 App 里作为并行链路被提及。
+- **CVE-2026-99491**（https://github.com/woshigenm/CVE-2026-99491-FANXIAOCHAO ，GPL-2.0）：同上，仅文档提及。
+
+## 5. 商标与归属
+
+CVE 编号、内核版本串、设备型号等均为其各自权利人的标识，仅用于兼容性说明。

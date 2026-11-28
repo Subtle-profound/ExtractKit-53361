@@ -1,0 +1,22 @@
+# 53361 per-kernel profile (g554929766a0d)
+release=6.6.118-android15-8-g554929766a0d-abogki544555896-4k
+token=g554929766a0d
+worker_cfi_link=0xffffffc080eaf028
+worker_cfi_link_alt=0x0
+selinux_link=0xffffffc0823ba418
+cred_alloc_link=0xffffffc080238458
+cred_site_low21=0
+skbdata_link=0xffffffc08013a950
+skbdata_site_low21=0x0
+cred_req=184
+cred_uid_off=0x28
+cred_fsuid_off=0x34
+cred_caps_off=0x44
+target_link=0xffffffc0822421c4
+uhid_waitq_off=0x1178
+uhid_input_data_off=0x56
+uhid_read_base_off=0x58
+uhid_worker_off=0x2400
+skb_data_off=0xd8
+skb_head_off=0xd0
+skb_users_off=0xe4

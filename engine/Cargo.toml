@@ -1,0 +1,19 @@
+[package]
+name = "ek53361"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "kernel helper"
+
+
+
+[[bin]]
+name = "EK-53361"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
